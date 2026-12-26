@@ -1,0 +1,6 @@
+module(
+    name = "linux_musl_vs_glibc",
+    version = "0.1.0",
+)
+
+bazel_dep(name = "rules_cc", version = "0.2.22")

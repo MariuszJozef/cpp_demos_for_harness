@@ -1,0 +1,14 @@
+build/
+**/build/
+bazel-*
+**/.cache/
+*.o
+*.a
+*.elf
+*.bin
+*.hex
+.stamp_*
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+**/__pycache__/

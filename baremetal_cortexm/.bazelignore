@@ -1,0 +1,31 @@
+build/
+
+# ==============================================================================
+# CRITICAL INFRASTRUCTURE GUARD: DO NOT REMOVE OR ALTER
+# ==============================================================================
+# This template isolates compiler sanitizer profiles (none, asan, tsan) using
+# separate parallel background servers via discrete '--output_user_root' slots.
+#
+# When running a global wildcard build (//...), an active server slot scans the
+# workspace root recursively. Without this file, a new server instance will follow
+# the convenience symlinks left behind by a previous profile run. This forces
+# it to walk directly into the internal dependency caches of the other server,
+# corrupting target pattern parsing and triggering fatal repository layout faults
+# (e.g., '@rules_license could not be resolved').
+#
+# This file forces Bazel's directory crawler to completely ignore the convenience
+# symlinks during recursive sweeps. This guarantees flawless cross-profile
+# incremental hot-recompiles while leaving the symlink shortcuts fully functional on disk.
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+bazel-bin
+bazel-out
+bazel-testlogs
+bazel-cpp_builder_verifier_baremetal_cortexm
+# N.B. Change the above
+#
+#     bazel-cpp_builder_verifier_baremetal_cortexm
+# to
+#     bazel-<your_project_root_dir>
+#
+# when reusing this file in a different project
+# ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

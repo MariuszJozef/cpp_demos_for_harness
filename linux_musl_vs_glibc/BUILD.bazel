@@ -1,0 +1,14 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "main",
+    srcs = [
+        "src/main.cpp",
+        "src/platform_info.cpp",
+        "src/thread_pool.cpp",
+        "include/sys/platform_info.hpp",
+        "include/worker/thread_pool.hpp",
+    ],
+    includes = ["include"],
+    linkopts = ["-pthread"],
+)

@@ -1,0 +1,34 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "main",
+    srcs = [
+        "src/main.cpp",
+        "src/startup.cpp",
+        "src/system_state.cpp",
+        "include/app/scheduler.hpp",
+        "include/app/system_state.hpp",
+        "include/hal/critical_section.hpp",
+        "include/hal/gpio.hpp",
+        "include/hal/register.hpp",
+        "include/hal/systick.hpp",
+    ],
+    includes = ["include"],
+    copts = [
+        "-ffreestanding",
+        "-fno-exceptions",
+        "-fno-rtti",
+        "-fno-threadsafe-statics",
+        "-fdata-sections",
+        "-ffunction-sections",
+    ],
+    linkopts = [
+        "-nostartfiles",
+        "-Wl,--gc-sections",
+        "-Wl,-z,norelro",
+        "-T$(location :linker.ld)",
+    ],
+    additional_linker_inputs = [
+        ":linker.ld",
+    ],
+)
